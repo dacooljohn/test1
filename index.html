@@ -1,175 +1,794 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Dig Zombies Shares</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 900px;
-            margin: auto;
-            padding: 20px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChoreCash</title>
 
-        .box {
-            border: 1px solid #ccc;
-            padding: 15px;
-            margin-top: 15px;
-            border-radius: 8px;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        button {
-            cursor: pointer;
-            padding: 5px 10px;
-        }
-    </style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    background: #192438;
+    padding: 22px;
+    text-align: center;
+    border-bottom: 2px solid #334155;
+}
+
+header h1 {
+    margin: 0;
+    color: #a78bfa;
+    font-size: 32px;
+}
+
+header p {
+    color: #94a3b8;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.wallet {
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.wallet h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.balance {
+    font-size: 55px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    flex: 1;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.stat h3 {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.stat p {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 22px;
+    border-radius: 18px;
+}
+
+.card h2 {
+    margin-top: 0;
+}
+
+.item {
+    background: #293548;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.item-info {
+    overflow-wrap: anywhere;
+}
+
+.item-info strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.item-info span {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+button {
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.buy {
+    background: #059669;
+}
+
+.delete {
+    background: #ef4444;
+    padding: 8px 11px;
+}
+
+.buttons {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: white;
+    border-radius: 8px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.add-box {
+    margin-top: 20px;
+    border-top: 1px solid #475569;
+    padding-top: 15px;
+}
+
+.add-box button {
+    width: 100%;
+}
+
+.history {
+    margin-top: 25px;
+}
+
+.history-item {
+    padding: 12px;
+    border-bottom: 1px solid #334155;
+    display: flex;
+    justify-content: space-between;
+}
+
+.green {
+    color: #4ade80;
+}
+
+.red {
+    color: #fb7185;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 30px;
+}
+
+@media(max-width: 750px) {
+    .sections {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        flex-direction: column;
+    }
+
+    .balance {
+        font-size: 45px;
+    }
+}
+</style>
 </head>
+
 <body>
 
-<h1>Dig Zombies Shares</h1>
+<header>
+    <h1>💸 ChoreCash</h1>
+    <p>Complete chores. Earn money. Buy rewards!</p>
+</header>
 
-<div class="box">
-    <h2>Buy Shares</h2>
+<div class="container">
 
-    <input
-        type="text"
-        id="username"
-        placeholder="Roblox Username">
+    <!-- WALLET -->
 
-    <select id="shares">
-        <option value="1">1 Share</option>
-        <option value="5">5 Shares</option>
-        <option value="10">10 Shares</option>
-        <option value="25">25 Shares</option>
-    </select>
+    <div class="wallet">
+        <h2>💰 YOUR BALANCE</h2>
+        <div class="balance" id="balance">$0.00</div>
+        <p>Keep completing chores to earn more!</p>
+    </div>
 
-    <br><br>
+    <!-- STATS -->
 
-    <a href="https://www.roblox.com/game-pass/12347807"
-       target="_blank">
-       Buy Gamepass
-    </a>
+    <div class="stats">
 
-    <br><br>
+        <div class="stat">
+            <h3>💵 Total Earned</h3>
+            <p id="earned">$0.00</p>
+        </div>
 
-    <button onclick="submitRequest()">
-        I've Bought It
-    </button>
+        <div class="stat">
+            <h3>🛍️ Total Spent</h3>
+            <p id="spent">$0.00</p>
+        </div>
+
+        <div class="stat">
+            <h3>✅ Chores Completed</h3>
+            <p id="completed">0</p>
+        </div>
+
+    </div>
+
+    <div class="sections">
+
+        <!-- CHORES -->
+
+        <div class="card">
+
+            <h2>🧹 Your Chores</h2>
+            <p>Complete chores to earn money!</p>
+
+            <div id="choreList"></div>
+
+            <div class="add-box">
+
+                <h3>➕ Add New Chore</h3>
+
+                <input
+                    id="choreName"
+                    placeholder="Chore name"
+                    maxlength="60"
+                >
+
+                <input
+                    id="choreReward"
+                    type="number"
+                    placeholder="Money earned ($)"
+                    min="0.01"
+                    step="0.01"
+                >
+
+                <button onclick="addChore()">
+                    Add Chore
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- SHOP -->
+
+        <div class="card">
+
+            <h2>🛒 Reward Shop</h2>
+            <p>Spend your money on rewards!</p>
+
+            <div id="shopList"></div>
+
+            <div class="add-box">
+
+                <h3>➕ Add New Reward</h3>
+
+                <input
+                    id="rewardName"
+                    placeholder="Reward name"
+                    maxlength="60"
+                >
+
+                <input
+                    id="rewardPrice"
+                    type="number"
+                    placeholder="Price ($)"
+                    min="0.01"
+                    step="0.01"
+                >
+
+                <button onclick="addReward()">
+                    Add Reward
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- HISTORY -->
+
+    <div class="card history">
+
+        <h2>📜 Transaction History</h2>
+
+        <div id="historyList"></div>
+
+    </div>
+
 </div>
 
-<div class="box">
-    <h2>Pending Requests (Admin)</h2>
-    <div id="pending"></div>
-</div>
-
-<div class="box">
-    <h2>Shareholders</h2>
-    <div id="approved"></div>
-</div>
+<footer>
+    ChoreCash 💜 | Your progress saves automatically
+</footer>
 
 <script>
 
-let requests =
-JSON.parse(localStorage.getItem("shareRequests")) || [];
+// ==========================
+// SAVE DATA
+// ==========================
+
+const defaultData = {
+    balance: 0,
+    earned: 0,
+    spent: 0,
+    completed: 0,
+
+    chores: [
+        { name: "Make Your Bed", reward: 1 },
+        { name: "Wash Dishes", reward: 3 },
+        { name: "Vacuum House", reward: 5 },
+        { name: "Take Out Rubbish", reward: 2 }
+    ],
+
+    rewards: [
+        { name: "30 Minutes Gaming", price: 5 },
+        { name: "Favourite Snack", price: 3 },
+        { name: "Movie Night", price: 10 }
+    ],
+
+    history: []
+};
+
+let data;
+
+try {
+    data = JSON.parse(
+        localStorage.getItem("choreCashData")
+    );
+
+    if (
+        !data ||
+        !Array.isArray(data.chores) ||
+        !Array.isArray(data.rewards) ||
+        !Array.isArray(data.history) ||
+        !Number.isFinite(data.balance) ||
+        !Number.isFinite(data.earned) ||
+        !Number.isFinite(data.spent) ||
+        !Number.isFinite(data.completed)
+    ) {
+        data = defaultData;
+    }
+
+} catch {
+    data = defaultData;
+}
 
 function saveData() {
     localStorage.setItem(
-        "shareRequests",
-        JSON.stringify(requests)
+        "choreCashData",
+        JSON.stringify(data)
     );
 }
 
-function submitRequest() {
+// ==========================
+// MONEY FORMAT
+// ==========================
 
-    const username =
-    document.getElementById("username").value.trim();
+function money(amount) {
+    return "$" + amount.toFixed(2);
+}
 
-    const shares =
-    document.getElementById("shares").value;
+function roundMoney(amount) {
+    return Math.round(amount * 100) / 100;
+}
 
-    if (!username) {
-        alert("Enter a username.");
+// ==========================
+// UPDATE WALLET
+// ==========================
+
+function updateWallet() {
+
+    document.getElementById("balance").textContent =
+        money(data.balance);
+
+    document.getElementById("earned").textContent =
+        money(data.earned);
+
+    document.getElementById("spent").textContent =
+        money(data.spent);
+
+    document.getElementById("completed").textContent =
+        data.completed;
+}
+
+// ==========================
+// DISPLAY CHORES
+// ==========================
+
+function displayChores() {
+
+    const list = document.getElementById("choreList");
+
+    list.innerHTML = "";
+
+    data.chores.forEach((chore, index) => {
+
+        const item = document.createElement("div");
+        item.className = "item";
+
+        const info = document.createElement("div");
+        info.className = "item-info";
+
+        const name = document.createElement("strong");
+        name.textContent = chore.name;
+
+        const reward = document.createElement("span");
+        reward.textContent = "Earn " + money(chore.reward);
+
+        info.append(name, reward);
+
+        const buttons = document.createElement("div");
+        buttons.className = "buttons";
+
+        const complete = document.createElement("button");
+        complete.textContent = "✓ Complete";
+
+        complete.onclick = () => completeChore(index);
+
+        const remove = document.createElement("button");
+        remove.className = "delete";
+        remove.textContent = "✕";
+
+        remove.onclick = () => deleteChore(index);
+
+        buttons.append(complete, remove);
+        item.append(info, buttons);
+
+        list.appendChild(item);
+
+    });
+}
+
+// ==========================
+// COMPLETE CHORE
+// ==========================
+
+function completeChore(index) {
+
+    const chore = data.chores[index];
+
+    data.balance = roundMoney(
+        data.balance + chore.reward
+    );
+
+    data.earned = roundMoney(
+        data.earned + chore.reward
+    );
+
+    data.completed++;
+
+    addHistory(
+        "✅ " + chore.name,
+        chore.reward,
+        "earn"
+    );
+
+    saveData();
+    updateEverything();
+
+    alert(
+        "🎉 Great job!\n\nYou earned " +
+        money(chore.reward)
+    );
+}
+
+// ==========================
+// ADD CHORE
+// ==========================
+
+function addChore() {
+
+    const name = document
+        .getElementById("choreName")
+        .value.trim();
+
+    const reward = Number(
+        document.getElementById("choreReward").value
+    );
+
+    if (
+        !name ||
+        !Number.isFinite(reward) ||
+        reward <= 0 ||
+        reward > 100000 ||
+        Math.round(reward * 100) < 1
+    ) {
+        alert("Enter a valid chore and money amount!");
         return;
     }
 
-    requests.push({
-        username,
-        shares,
-        status: "Pending"
+    data.chores.push({
+        name: name,
+        reward: roundMoney(reward)
     });
 
-    saveData();
-    render();
-
-    alert("Request submitted!");
-
-    document.getElementById("username").value = "";
-}
-
-function approve(index) {
-
-    requests[index].status = "Approved";
+    document.getElementById("choreName").value = "";
+    document.getElementById("choreReward").value = "";
 
     saveData();
-    render();
+    updateEverything();
 }
 
-function reject(index) {
+// ==========================
+// DELETE CHORE
+// ==========================
 
-    requests.splice(index, 1);
+function deleteChore(index) {
+
+    data.chores.splice(index, 1);
 
     saveData();
-    render();
+    updateEverything();
 }
 
-function render() {
+// ==========================
+// DISPLAY SHOP
+// ==========================
 
-    const pending =
-    document.getElementById("pending");
+function displayShop() {
 
-    const approved =
-    document.getElementById("approved");
+    const list = document.getElementById("shopList");
 
-    pending.innerHTML = "";
-    approved.innerHTML = "";
+    list.innerHTML = "";
 
-    requests.forEach((request, index) => {
+    data.rewards.forEach((reward, index) => {
 
-        if (request.status === "Pending") {
+        const item = document.createElement("div");
+        item.className = "item";
 
-            pending.innerHTML += `
-            <div>
-                <b>${request.username}</b>
-                wants
-                ${request.shares}
-                shares
+        const info = document.createElement("div");
+        info.className = "item-info";
 
-                <button onclick="approve(${index})">
-                    Approve
-                </button>
+        const name = document.createElement("strong");
+        name.textContent = reward.name;
 
-                <button onclick="reject(${index})">
-                    Reject
-                </button>
+        const price = document.createElement("span");
+        price.textContent = "Costs " + money(reward.price);
 
-                <hr>
-            </div>
-            `;
-        }
+        info.append(name, price);
 
-        if (request.status === "Approved") {
+        const buttons = document.createElement("div");
+        buttons.className = "buttons";
 
-            approved.innerHTML += `
-            <div>
-                ${request.username}
-                - ${request.shares} Shares
-            </div>
-            `;
-        }
+        const buy = document.createElement("button");
+        buy.className = "buy";
+        buy.textContent = "Buy";
+
+        buy.disabled = data.balance < reward.price;
+
+        buy.onclick = () => buyReward(index);
+
+        const remove = document.createElement("button");
+        remove.className = "delete";
+        remove.textContent = "✕";
+
+        remove.onclick = () => deleteReward(index);
+
+        buttons.append(buy, remove);
+        item.append(info, buttons);
+
+        list.appendChild(item);
 
     });
 }
 
-render();
+// ==========================
+// BUY REWARD
+// ==========================
+
+function buyReward(index) {
+
+    const reward = data.rewards[index];
+
+    if (data.balance < reward.price) {
+        alert("❌ Not enough money!");
+        return;
+    }
+
+    if (!confirm(
+        "Buy " + reward.name +
+        " for " + money(reward.price) + "?"
+    )) {
+        return;
+    }
+
+    data.balance = roundMoney(
+        data.balance - reward.price
+    );
+
+    data.spent = roundMoney(
+        data.spent + reward.price
+    );
+
+    addHistory(
+        "🛍️ " + reward.name,
+        reward.price,
+        "spend"
+    );
+
+    saveData();
+    updateEverything();
+
+    alert("🎁 Successfully purchased " + reward.name);
+}
+
+// ==========================
+// ADD REWARD
+// ==========================
+
+function addReward() {
+
+    const name = document
+        .getElementById("rewardName")
+        .value.trim();
+
+    const price = Number(
+        document.getElementById("rewardPrice").value
+    );
+
+    if (
+        !name ||
+        !Number.isFinite(price) ||
+        price <= 0 ||
+        price > 100000 ||
+        Math.round(price * 100) < 1
+    ) {
+        alert("Enter a valid reward and price!");
+        return;
+    }
+
+    data.rewards.push({
+        name: name,
+        price: roundMoney(price)
+    });
+
+    document.getElementById("rewardName").value = "";
+    document.getElementById("rewardPrice").value = "";
+
+    saveData();
+    updateEverything();
+}
+
+// ==========================
+// DELETE REWARD
+// ==========================
+
+function deleteReward(index) {
+
+    data.rewards.splice(index, 1);
+
+    saveData();
+    updateEverything();
+}
+
+// ==========================
+// TRANSACTION HISTORY
+// ==========================
+
+function addHistory(name, amount, type) {
+
+    data.history.unshift({
+        name: name,
+        amount: amount,
+        type: type,
+        date: new Date().toLocaleString()
+    });
+
+    if (data.history.length > 50) {
+        data.history.pop();
+    }
+}
+
+function displayHistory() {
+
+    const list = document.getElementById("historyList");
+
+    list.innerHTML = "";
+
+    if (data.history.length === 0) {
+
+        const empty = document.createElement("p");
+        empty.textContent = "No transactions yet.";
+
+        list.appendChild(empty);
+        return;
+    }
+
+    data.history.forEach(entry => {
+
+        const item = document.createElement("div");
+        item.className = "history-item";
+
+        const info = document.createElement("div");
+
+        const title = document.createElement("strong");
+        title.textContent = entry.name;
+
+        const date = document.createElement("div");
+        date.style.color = "#94a3b8";
+        date.style.fontSize = "12px";
+        date.textContent = entry.date;
+
+        info.append(title, date);
+
+        const amount = document.createElement("strong");
+
+        if (entry.type === "earn") {
+            amount.className = "green";
+            amount.textContent = "+" + money(entry.amount);
+        } else {
+            amount.className = "red";
+            amount.textContent = "-" + money(entry.amount);
+        }
+
+        item.append(info, amount);
+
+        list.appendChild(item);
+
+    });
+}
+
+// ==========================
+// UPDATE EVERYTHING
+// ==========================
+
+function updateEverything() {
+
+    updateWallet();
+    displayChores();
+    displayShop();
+    displayHistory();
+}
+
+// START WEBSITE
+
+updateEverything();
 
 </script>
 
